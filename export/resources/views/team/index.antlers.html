@@ -1,0 +1,17 @@
+<s:partial:components.page_header />
+
+<div class="container mt-16 pb-16">
+
+    <s:collection:team as="posts">
+        <ul class="list-none text-lg lg:text-xl mt-8 grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
+            {{ posts }}
+                <li>
+                    <s:partial:team.teaser heading_size="h2" />
+                </li>
+            {{ /posts }}
+
+        </ul>
+    </s:collection:team>
+</div>
+
+<s:partial:components.page_blocks />

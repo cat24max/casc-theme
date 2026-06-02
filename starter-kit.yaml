@@ -1,0 +1,16 @@
+export_paths:
+  - cascadia-kit.jpg
+  - content
+  - config/filesystems.php
+  - config/statamic/assets.php
+  - .env.example
+  - resources/blueprints
+  - resources/css
+  - resources/js
+  - resources/views
+  - resources/fieldsets
+  - public
+  - package.json
+  - README.md
+  - StarterKitPostInstall.php
+  - vite.config.js

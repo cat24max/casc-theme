@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site:short_locale }}" class="antialiased scroll-smooth overscroll-none">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+        <s:partial:layout.seo />
+        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+        <s:partial:components.analytics />
+    </head>
+    <body
+        data-analytics-platform="{{ site_config:enable_fathom ? 'fathom' : 'google' }}"
+        :class="isMenuOpen || isOffcanvasOpen ? 'off-canvas-open overflow-hidden' : 'off-canvas-closed'"
+        class="bg-surface font-sans leading-normal text-primary min-h-[100vh] h-screen flex flex-col" x-data="app({
+        showBar: {{ alert_banner:show_news_banner ? 'true' : 'false' }},
+        enableEventTracking: {{ site_config:enable_event_tracking ? 'true' : 'false' }},
+    })">
+        <a href="#content" class="sr-only focus:not-sr-only focus:inline-block px-4 py-2 bg-surface text-link focus:absolute focus:z-50 rounded text-center">
+            Skip to content
+        </a>
+
+        <s:partial:components.banner />
+
+        <s:partial:layout/header />
+
+        <main id="content">
+            {{ template_content }}
+        </main>
+
+        <s:partial:layout/footer />
+
+        <s:partial:components.modal />
+    </body>
+</html>

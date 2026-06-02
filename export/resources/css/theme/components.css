@@ -1,0 +1,7 @@
+.eyebrow {
+    @apply uppercase font-bold tracking-wider text-xs text-eyebrow;
+}
+
+.text-heading {
+    @apply mb-4;
+}
